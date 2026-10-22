@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ $.Site.Language }}">
+<html lang="{{ $.Site.Language }}" data-theme="dark">
 <head>
   {{ block "title" . }}
     <title>{{ if .IsHome }}{{ $.Site.Title }} | Soberanía Tecnológica para México{{ else }}{{ .Title }} | {{ $.Site.Title }}{{ end }}</title>
   {{ end }}
   {{ partial "head.html" . }}
 </head>
-<body>
+<body class="{{ if .IsHome }}inicio{{ else if eq .Kind "404" }}sin-hoja{{ else }}interior{{ end }}">
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   {{ partial "header.html" . }}
 
-  <main class="container">
+  <main id="contenido">
     {{ block "main" . }}
     {{ end }}
   </main>

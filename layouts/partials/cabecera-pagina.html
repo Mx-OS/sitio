@@ -1,0 +1,30 @@
+{{- /*
+  Cabecera de páginas interiores sobre obsidiana.
+  Parámetros: pagina, titulo (opcional), texto (opcional) y filtros (true para mostrar los filtros del blog).
+*/ -}}
+{{- $p := .pagina -}}
+{{- $esPublicacion := and $p.IsPage (eq $p.Type site.Params.contentTypeName) -}}
+<header class="cabecera-pagina{{ if $esPublicacion }} cabecera-pagina--publicacion{{ end }}">
+  <img class="cabecera-pagina__plumas" src="{{ "images/marca/plumas-sombra.svg" | relURL }}" alt="" aria-hidden="true">
+  <div class="container">
+    {{ if $esPublicacion }}
+      <div class="cabecera-pagina__meta">
+        {{ partial "meta-publicacion.html" $p }}
+        {{ with $p.Params.Author }}<span class="autor">{{ . }}</span>{{ end }}
+        {{ if and ($p.Param "readingTime") (eq ($p.Param "readingTime") true) }}
+          <span class="autor">{{ $p.ReadingTime }} {{ site.Params.minuteReadingTime | default "min read" }}</span>
+        {{ end }}
+      </div>
+    {{ else }}
+      <p class="chip">mx-os.mx{{ strings.TrimSuffix "/" $p.RelPermalink }}</p>
+    {{ end }}
+
+    <h1>{{ .titulo | default $p.Title }}</h1>
+
+    {{ with .texto | default $p.Description }}
+      <p class="cabecera-pagina__texto">{{ . | plainify }}</p>
+    {{ end }}
+
+    {{ if .filtros }}{{ partial "post-filters.html" $p }}{{ end }}
+  </div>
+</header>

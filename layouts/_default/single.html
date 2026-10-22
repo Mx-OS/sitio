@@ -1,64 +1,45 @@
 {{ define "main" }}
-<article class="post {{ .Type }} {{ .Title | urlize }}">
-  <h1 class="post-title">
-    <a href="{{ .Permalink }}">{{ .Title }}</a>
-  </h1>
-  
-  <div class="post-meta">
-    {{- with .Params.category -}}
-      <a href="{{ (urlize (printf "categories/%s/" .)) | relLangURL }}" class="post-badge badge-{{ . | urlize }}">{{ . }}</a>
-    {{- end -}}
-    {{- if .Date -}}
-      <time class="post-date">
-        {{- partial "post-date" . -}}
-        {{- if and $.Site.Params.showLastUpdated .Lastmod -}}
-          &nbsp;{{- partial "post-lastmod" . -}}
-        {{- end -}}
-      </time>
-    {{- end -}}
-    {{- with .Params.Author -}}
-      <span class="post-author">• {{ . }}</span>
-    {{- end -}}
-    {{- if and (.Param "readingTime") (eq (.Param "readingTime") true) -}}
-      <span class="post-reading-time">• {{ .ReadingTime }} {{ $.Site.Params.minuteReadingTime | default "min read" }} ({{ .WordCount }} {{ $.Site.Params.words | default "words" }})</span>
-    {{- end -}}
-  </div>
+{{ $esPublicacion := eq .Type $.Site.Params.contentTypeName }}
+{{ partial "cabecera-pagina.html" (dict "pagina" .) }}
 
-  {{ if .Params.tags }}
-    <div class="post-tags">
-      {{ range .Params.tags }}
-        <a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a>
+<div class="hoja" data-theme="light">
+  <div class="container">
+    <article class="prosa {{ if $esPublicacion }}prosa--articulo{{ else }}prosa--pagina{{ end }} {{ .Type }} {{ .Title | urlize }}">
+      {{ if .Params.tags }}
+        <div class="etiquetas">
+          {{ range .Params.tags }}
+            <a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a>
+          {{ end }}
+        </div>
       {{ end }}
-    </div>
-  {{ end }}
-  
-  {{ partial "cover.html" . }}
 
-  {{ if (.Params.Toc | default .Site.Params.Toc) }}
-    <aside class="table-of-contents">
-      <details open>
-        <summary>
-          <strong>{{ (.Params.TocTitle | default .Site.Params.TocTitle) | default "Tabla de Contenidos" }}</strong>
-        </summary>
-        {{ .TableOfContents }}
-      </details>
-    </aside>
-  {{ end }}
+      {{ partial "cover.html" . }}
 
-  <div class="post-content">
-    {{- with .Content -}}
-      <div>
-        {{ . | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` | safeHTML }}
+      {{ if (.Params.Toc | default .Site.Params.Toc) }}
+        <aside class="table-of-contents">
+          <details open>
+            <summary>
+              <strong>{{ (.Params.TocTitle | default .Site.Params.TocTitle) | default "Tabla de Contenidos" }}</strong>
+            </summary>
+            {{ .TableOfContents }}
+          </details>
+        </aside>
+      {{ end }}
+
+      <div class="prosa__contenido">
+        {{- with .Content -}}
+          {{ . | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` | safeHTML }}
+        {{- end -}}
       </div>
-    {{- end -}}
+    </article>
+
+    {{ if $esPublicacion }}
+      {{ partial "posts_pagination.html" . }}
+    {{ end }}
+
+    {{ if not (.Params.hideComments | default false) }}
+      {{ partial "comments.html" . }}
+    {{ end }}
   </div>
-
-  {{ if eq .Type $.Site.Params.contentTypeName }}
-    {{ partial "posts_pagination.html" . }}
-  {{ end }}
-
-  {{ if not (.Params.hideComments | default false) }}
-    {{ partial "comments.html" . }}
-  {{ end }}
-</article>
+</div>
 {{ end }}

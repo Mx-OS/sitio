@@ -1,7 +1,186 @@
 {{ define "main" }}
-  {{ if .Content }}
-    <div class="index-content {{ if .Params.framed -}}framed{{- end -}}">
-      {{ .Content }}
+{{- $p := .Params -}}
+{{- $flecha := partial "icono.html" "flecha" -}}
+{{- /* La página está en reStructuredText; los textos cortos del encabezado se escriben en Markdown */ -}}
+{{- $md := dict "markup" "markdown" "display" "inline" -}}
+
+{{- /* Portada: obsidiana, águila de 336 cuadros y Línea MxOS */ -}}
+{{ with $p.portada }}
+<section class="portada" aria-labelledby="portada-titulo">
+  {{ partial "imagen.html" (dict "src" "images/obsidiana.jpg" "alt" "" "class" "portada__fondo" "prioridad" true) }}
+  <div class="portada__velo" aria-hidden="true"></div>
+  <img class="portada__plumas" src="{{ "images/marca/plumas-sombra.svg" | relURL }}" alt="" aria-hidden="true">
+
+  <div class="container portada__contenido">
+    <div class="portada__texto">
+      <h1 id="portada-titulo">{{ .titulo }}</h1>
+      <p class="portada__lema">{{ $.RenderString $md .texto }}</p>
+      <div class="acciones">
+        {{ range $i, $a := .acciones }}
+          <a href="{{ $a.url }}" role="button" class="boton{{ if $i }} boton--contorno{{ end }}">{{ $a.texto }}{{ if not $i }} {{ $flecha }}{{ end }}</a>
+        {{ end }}
+      </div>
+    </div>
+
+    <figure class="portada__aguila">
+      <img src="{{ "images/marca/aguila-336.svg" | relURL }}" alt="{{ .aguila }}" width="600" height="520">
+      {{ with .terminal }}
+        <figcaption class="terminal">
+          <code class="terminal__comando">$ {{ .comando }}</code>
+          <samp class="terminal__salida">{{ .salida }}</samp>
+          <span class="terminal__nota">{{ .nota }}</span>
+        </figcaption>
+      {{ end }}
+    </figure>
+  </div>
+
+  {{ with $p.linea }}
+    <div class="container linea">
+      <div class="linea__cabecera">
+        <h2 class="linea__titulo"><span class="linea__insignia" aria-hidden="true">Mx</span>{{ .titulo }}</h2>
+        <p class="linea__ruta">{{ .ruta }}</p>
+      </div>
+      <ol class="linea__estaciones">
+        {{ range .estaciones }}
+          <li class="estacion estacion--{{ .estado }}"{{ if eq .estado "actual" }} aria-current="step"{{ end }}>
+            <span class="estacion__punto" aria-hidden="true"></span>
+            <strong>{{ .nombre }}</strong>
+            <span class="estacion__detalle">{{ .detalle }}</span>
+          </li>
+        {{ end }}
+      </ol>
     </div>
   {{ end }}
+</section>
+{{ end }}
+
+{{- /* Visión y enfoque: seis principios en estratos */ -}}
+{{ with $p.vision }}
+<section class="vision" aria-labelledby="vision-titulo">
+  <div class="container seccion__cabecera">
+    <h2 id="vision-titulo">{{ .titulo }}</h2>
+    <p>{{ .texto }}</p>
+  </div>
+  <ul class="estratos">
+    {{ range .principios }}
+      <li class="estrato">
+        <div class="container estrato__fila">
+          <img src="{{ printf "images/marca/%s.svg" .icono | relURL }}" alt="" width="64" height="64" loading="lazy">
+          <h3>{{ .titulo }}</h3>
+          <p>{{ .texto }}</p>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{- /* Red de espejos sobre IPFS */ -}}
+{{ with $p.espejos }}
+<section class="espejos" aria-labelledby="espejos-titulo">
+  <div class="container espejos__rejilla">
+    <div class="espejos__texto">
+      <p class="chip"><span aria-hidden="true">●</span> {{ .etiqueta }}</p>
+      <h2 id="espejos-titulo">{{ .titulo }}</h2>
+      <p class="espejos__lema">{{ .texto }}</p>
+      <dl class="hechos">
+        {{ range .hechos }}
+          <div>
+            <dt>{{ .clave }}</dt>
+            <dd>{{ .texto }}</dd>
+          </div>
+        {{ end }}
+      </dl>
+    </div>
+    <figure class="espejos__mapa">
+      <img src="{{ "images/marca/mexico-puntos.svg" | relURL }}" alt="{{ .mapa }}" width="690" height="438" loading="lazy">
+      <figcaption><a href="{{ .url }}">{{ .pie }}</a></figcaption>
+    </figure>
+  </div>
+</section>
+{{ end }}
+
+{{- /* ¿Para quién? */ -}}
+{{ with $p.para_quien }}
+<section class="para-quien" aria-labelledby="para-quien-titulo">
+  {{ partial "imagen.html" (dict "src" "images/ciudad.jpg" "alt" "" "class" "para-quien__fondo") }}
+  <div class="para-quien__velo" aria-hidden="true"></div>
+  <div class="container para-quien__contenido">
+    <div class="para-quien__texto">
+      <h2 id="para-quien-titulo">{{ .titulo }}</h2>
+      <p>{{ .texto }}</p>
+    </div>
+    <ul class="publicos">
+      {{ range .publicos }}
+        <li><span class="publicos__icono">{{ partial "icono.html" .icono }}</span>{{ .nombre }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+{{- /* Últimas publicaciones: hoja hueso */ -}}
+{{ $recientes := first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ with $p.publicaciones }}
+<section class="hoja publicaciones" data-theme="light" aria-labelledby="publicaciones-titulo">
+  <div class="container">
+    <div class="publicaciones__cabecera">
+      <h2 id="publicaciones-titulo">{{ .titulo }}</h2>
+      <a href="{{ "/posts/" | relLangURL }}" role="button" class="boton boton--contorno">{{ .todas }} {{ $flecha }}</a>
+    </div>
+
+    {{ with $recientes }}
+      <div class="publicaciones__rejilla">
+        {{ with index . 0 }}
+          <article class="destacada" data-theme="dark">
+            <img class="destacada__arte" src="{{ printf "images/marca/%s.svg" (.Params.arte | default "mexico-puntos") | relURL }}" alt="" loading="lazy">
+            {{ partial "meta-publicacion.html" . }}
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p>{{ partial "resumen.html" . }}</p>
+            <span class="leer-mas" aria-hidden="true">{{ $.Site.Params.ReadMore | default "Leer más" }} {{ $flecha }}</span>
+          </article>
+        {{ end }}
+        <div class="publicaciones__columna">
+          {{ range after 1 . }}
+            {{ partial "tarjeta.html" (dict "pagina" .) }}
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{- /* Únete al proyecto: hoja jade sobre base hueso */ -}}
+{{ with $p.unete }}
+<div class="base base--hueso">
+  <section class="unete" aria-labelledby="unete-titulo">
+    <div class="container unete__rejilla">
+      <div class="unete__texto">
+        <h2 id="unete-titulo">{{ .titulo }}</h2>
+        <p>{{ $.RenderString $md .texto }}</p>
+        <div class="acciones">
+          {{ range $i, $a := .acciones }}
+            <a href="{{ $a.url }}" role="button" class="boton boton--obsidiana{{ if $i }} boton--contorno{{ end }}">{{ $a.texto }}{{ if not $i }} {{ $flecha }}{{ end }}</a>
+          {{ end }}
+        </div>
+      </div>
+      {{ with .aviso }}
+        <article class="aviso" data-theme="dark">
+          {{ partial "imagen.html" (dict "src" "images/servidores.jpg" "alt" .imagen "class" "aviso__imagen" "sizes" "(max-width: 768px) 100vw, 408px") }}
+          <div class="aviso__texto">
+            <p class="aviso__etiqueta"><span aria-hidden="true">●</span> {{ .etiqueta }}</p>
+            <h3><a href="{{ .url }}">{{ .titulo }}</a></h3>
+            <p>{{ .texto }}</p>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+    <div class="campo" aria-hidden="true">
+      <img src="{{ "images/marca/campo-cuadros.svg" | relURL }}" alt="" width="1440" height="180" loading="lazy">
+      {{ with .cuadro }}<span class="campo__etiqueta">{{ . }}</span>{{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}
 {{ end }}

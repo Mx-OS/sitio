@@ -9,6 +9,27 @@ y este proyecto se adhiere a `Semantic Versioning <https://semver.org/spec/v2.0.
 [Unreleased]
 ============
 
+.. rubric:: Añadido
+
+- Rediseño **A2 · Obsidiana** (diseño en Paper) sobre Pico CSS v2: vidrio volcánico, jade y señalética, con el águila como sistema gráfico.
+- Portada con plantilla propia (``layouts/_default/index.html``): águila de 336 cuadros (uno por paquete de ``mxos0``), terminal con ``koji list-tagged``, **Línea MxOS** animada, seis principios en estratos, red de espejos sobre IPFS con mapa de México en puntos, ¿Para quién?, últimas publicaciones y bloque «Únete» con el campo de cuadros.
+- Textos de la portada como campos estructurados en el encabezado de ``content/_index.rst``.
+- Navegación flotante con estado del proyecto y botón de Liberapay; menú desplegable sin JavaScript en pantallas angostas.
+- Pie de página con columnas definidas como menús (``fundacion``, ``codigo`` y ``comunidad``) en ``hugo.yaml``.
+- Cabecera y «hoja» clara compartidas por las páginas interiores, tarjetas de publicación (``layouts/partials/tarjeta.html``) e imágenes responsivas en WebP (``layouts/partials/imagen.html``).
+- Recursos gráficos de la marca en ``static/images/marca/`` y fotografías en ``assets/images/``.
+- Fuentes variables locales ``Archivo`` (peso y anchura) y ``JetBrains Mono`` en WOFF2.
+
+.. rubric:: Cambiado
+
+- ``assets/css/mxos-theme.css`` reescrito con los tokens de Obsidiana sobre las variables de Pico (capa oscura con ``data-theme="dark"`` y hojas claras con ``data-theme="light"``).
+- Paleta de resaltado de sintaxis alineada con la marca y bloques de código siempre en obsidiana.
+
+.. rubric:: Quitado
+
+- Selector de tema claro/oscuro: el diseño combina capas oscuras y hojas claras de forma fija.
+- Fuentes ``Inter`` y ``Outfit``.
+
 [0.2.1] - 2026-10-22
 --------------------
 

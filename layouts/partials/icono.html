@@ -1,0 +1,9 @@
+{{- /* Íconos en línea. Uso: partial "icono.html" "flecha" */ -}}
+{{- $iconos := dict
+  "flecha" `<svg class="icono" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  "gobierno" `<svg class="icono" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.5L42 15.2H6ZM7.5 16.8H40.5V19.6H7.5ZM10 21.2H14.4V34H10ZM18.2 21.2H22.6V34H18.2ZM25.4 21.2H29.8V34H25.4ZM33.6 21.2H38V34H33.6ZM7 35.6H41V40.5H7Z" fill="currentColor"/></svg>`
+  "empresa" `<svg class="icono" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M6 41V21.5L16 26.6V21.5L26 26.6V21.5L33 25.1V8H41V41ZM11 31H15V35H11ZM19 31H23V35H19ZM27 31H31V35H27Z" fill="currentColor"/></svg>`
+  "educacion" `<svg class="icono" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9L45 18.6L24 28.2L3 18.6ZM12.6 23.6L24 28.8L35.4 23.6V31.4C32.4 34 28.4 35.4 24 35.4S15.6 34 12.6 31.4ZM40.6 20.6H43V31.6H40.6Z" fill="currentColor"/></svg>`
+  "persona" `<svg class="icono" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.8a6.2 6.2 0 1 1 0 12.4a6.2 6.2 0 1 1 0-12.4ZM11.5 41.5C11.5 30.6 16.8 23.2 24 23.2S36.5 30.6 36.5 41.5Z" fill="currentColor"/></svg>`
+-}}
+{{- with index $iconos . }}{{ . | safeHTML }}{{ else }}{{ errorf "Ícono desconocido: %q" . }}{{ end -}}

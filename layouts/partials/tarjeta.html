@@ -1,0 +1,30 @@
+{{- /*
+  Tarjeta de publicación sobre fondo claro.
+  Parámetros: pagina y cubierta (true para mostrar la portada; sin portada se usa el águila de 336 cuadros).
+*/ -}}
+{{- $p := .pagina -}}
+{{- $conCubierta := .cubierta -}}
+{{- $cubierta := false -}}
+{{- with $p.Params.cover }}{{ $cubierta = $p.Resources.GetMatch . }}{{ end -}}
+<article class="tarjeta{{ if $conCubierta }} tarjeta--cubierta{{ end }}">
+  {{- if $conCubierta }}
+    {{- with $cubierta }}
+      {{ partial "imagen.html" (dict "recurso" . "alt" "" "class" "tarjeta__cubierta" "sizes" "(max-width: 768px) 100vw, 600px") }}
+    {{- else }}
+      <div class="tarjeta__cubierta tarjeta__cubierta--marca" aria-hidden="true">
+        <img src="{{ "images/marca/aguila-336.svg" | relURL }}" alt="" loading="lazy">
+      </div>
+    {{- end }}
+  {{- end }}
+  <div class="tarjeta__cabecera">
+    {{ partial "meta-publicacion.html" $p }}
+    {{- if not $conCubierta }}
+      {{- $icono := $p.Params.icono | default (cond (eq $p.Params.category "Noticia") "cuadro-libro" "aguila-336-claro") }}
+      <img class="tarjeta__icono tarjeta__icono--{{ $icono }}" src="{{ printf "images/marca/%s.svg" $icono | relURL }}" alt="" loading="lazy">
+    {{- end }}
+  </div>
+  <div class="tarjeta__cuerpo">
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p>{{ partial "resumen.html" $p }}</p>
+  </div>
+</article>

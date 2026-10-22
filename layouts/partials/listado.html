@@ -1,0 +1,11 @@
+{{- /* Hoja con la rejilla de publicaciones paginada de una lista o taxonomía */ -}}
+<div class="hoja" data-theme="light">
+  <div class="container">
+    <div class="rejilla-tarjetas">
+      {{ range .Paginator.Pages }}
+        {{ partial "tarjeta.html" (dict "pagina" . "cubierta" true) }}
+      {{ end }}
+    </div>
+    {{ partial "pagination.html" . }}
+  </div>
+</div>

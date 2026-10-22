@@ -15,25 +15,13 @@
 {{ end }}
 <link rel="canonical" href="{{ .Permalink }}" />
 <link rel="alternate" hreflang="es-MX" href="{{ .Permalink }}" />
-<meta name="color-scheme" content="light dark">
-<script>
-  (function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const urlTheme = urlParams.get('theme');
-    if (urlTheme === 'light' || urlTheme === 'dark') {
-      localStorage.setItem('theme', urlTheme);
-    }
-    const savedTheme = localStorage.getItem("theme");
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-  })();
-</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0D0C">
 
 {{ template "_internal/google_analytics.html" . }}
 
-<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/outfit-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/jetbrains-mono-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
 {{ $pico := resources.Get "css/pico.min.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $pico.RelPermalink }}">
