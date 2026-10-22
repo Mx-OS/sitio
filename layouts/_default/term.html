@@ -4,5 +4,5 @@
   {{ else }}
     {{ partial "cabecera-pagina.html" (dict "pagina" . "titulo" (printf "%s: #%s" ($.Site.Params.postsFor | default "Artículos para") .Title) "texto" (.Content | plainify | strings.TrimSpace)) }}
   {{ end }}
-  {{ partial "listado.html" . }}
+  {{ partial "listado.html" (dict "pagina" .) }}
 {{ end }}

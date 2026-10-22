@@ -1,40 +1,44 @@
 {{ define "main" }}
-{{ $esPublicacion := eq .Type $.Site.Params.contentTypeName }}
-{{ partial "cabecera-pagina.html" (dict "pagina" .) }}
+{{- $esPublicacion := eq .Type $.Site.Params.contentTypeName -}}
+{{- $contenido := .Content -}}
+{{- $entrada := "" -}}
+{{- /* En las páginas, el primer párrafo del documento sube a la cabecera como entrada */ -}}
+{{- if not $esPublicacion -}}
+  {{- with findRESubmatch `(?s)^\s*<div class="?document"?>\s*<p>(.*?)</p>` $contenido 1 -}}
+    {{- $entrada = index (index . 0) 1 -}}
+    {{- $contenido = replaceRE `(?s)<p>.*?</p>` "" $contenido 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $contenido = $contenido | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` -}}
+
+{{ partial "cabecera-pagina.html" (dict "pagina" . "entrada" $entrada) }}
 
 <div class="hoja" data-theme="light">
   <div class="container">
-    <article class="prosa {{ if $esPublicacion }}prosa--articulo{{ else }}prosa--pagina{{ end }} {{ .Type }} {{ .Title | urlize }}">
-      {{ if .Params.tags }}
-        <div class="etiquetas">
-          {{ range .Params.tags }}
-            <a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a>
-          {{ end }}
-        </div>
-      {{ end }}
-
-      {{ partial "cover.html" . }}
-
-      {{ if (.Params.Toc | default .Site.Params.Toc) }}
-        <aside class="table-of-contents">
-          <details open>
-            <summary>
-              <strong>{{ (.Params.TocTitle | default .Site.Params.TocTitle) | default "Tabla de Contenidos" }}</strong>
-            </summary>
-            {{ .TableOfContents }}
-          </details>
-        </aside>
-      {{ end }}
-
-      <div class="prosa__contenido">
-        {{- with .Content -}}
-          {{ . | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` | safeHTML }}
-        {{- end -}}
-      </div>
-    </article>
-
     {{ if $esPublicacion }}
+      <div class="lectura">
+        <article class="prosa prosa--articulo">
+          {{ partial "cover.html" . }}
+
+          {{ if .Params.tags }}
+            <div class="etiquetas">
+              {{ range .Params.tags }}
+                <a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a>
+              {{ end }}
+            </div>
+          {{ end }}
+
+          <div class="prosa__contenido">{{ $contenido | safeHTML }}</div>
+        </article>
+
+        {{ partial "ficha-articulo.html" (dict "pagina" . "contenido" $contenido) }}
+      </div>
+
       {{ partial "posts_pagination.html" . }}
+    {{ else }}
+      <article class="prosa prosa--pagina{{ with .File }} prosa--{{ .ContentBaseName | urlize }}{{ end }}">
+        <div class="prosa__contenido">{{ $contenido | safeHTML }}</div>
+      </article>
     {{ end }}
 
     {{ if not (.Params.hideComments | default false) }}

@@ -1,4 +1,4 @@
 {{ define "main" }}
   {{ partial "cabecera-pagina.html" (dict "pagina" . "texto" (.Content | plainify | strings.TrimSpace) "filtros" (eq .Section "posts")) }}
-  {{ partial "listado.html" . }}
+  {{ partial "listado.html" (dict "pagina" . "destacar" (eq .Section "posts")) }}
 {{ end }}

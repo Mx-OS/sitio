@@ -19,6 +19,13 @@ y este proyecto se adhiere a `Semantic Versioning <https://semver.org/spec/v2.0.
 - Cabecera y «hoja» clara compartidas por las páginas interiores, tarjetas de publicación (``layouts/partials/tarjeta.html``) e imágenes responsivas en WebP (``layouts/partials/imagen.html``).
 - Recursos gráficos de la marca en ``static/images/marca/`` y fotografías en ``assets/images/``.
 - Fuentes variables locales ``Archivo`` (peso y anchura) y ``JetBrains Mono`` en WOFF2.
+- Diseño de páginas interiores (página «A2 · Páginas interiores» en Paper): el primer párrafo de cada página sube a la cabecera
+  como entrada; Acerca con misión y visión, principios con íconos de cuadros, la cadena de construcción como línea, estratos de
+  gobernanza, soporte escalonado y equipo impulsor; Colabora con áreas numeradas y pasos; Contacto con mapa de colaboradores y
+  canales; Cuentas con el total calculado desde ``assets/cuentas.csv`` y patrocinadores como cuadros.
+- Blog con publicación destacada y artículos con ficha lateral (índice de secciones, fecha, tiempo de lectura y categoría).
+- Página 404 con terminal y el águila a la que le falta un cuadro.
+- Rol ``:lugar:`` en ``content/acerca.rst`` para la ubicación de cada integrante del equipo impulsor.
 
 .. rubric:: Cambiado
 

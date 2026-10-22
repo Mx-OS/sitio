@@ -1,0 +1,43 @@
+{{- /* Ficha lateral de un artículo: índice de secciones y datos de la publicación */ -}}
+{{- $p := .pagina -}}
+{{- $secciones := findRESubmatch `<div class="?section"? id="?([a-z0-9-]+)"?>\s*<h2>(.*?)</h2>` .contenido -}}
+<aside class="ficha" data-theme="dark" aria-label="Sobre este artículo">
+  {{- with $secciones }}
+    <p class="ficha__titulo">en este artículo</p>
+    <ol class="ficha__indice">
+      {{- range . }}
+        <li><a href="#{{ index . 1 }}">{{ index . 2 | plainify | htmlUnescape }}</a></li>
+      {{- end }}
+    </ol>
+  {{- end }}
+  <dl class="ficha__datos">
+    {{- if not $p.Date.IsZero }}
+      <div><dt>publicado</dt><dd><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ partial "post-date" $p }}</time></dd></div>
+    {{- end }}
+    <div><dt>lectura</dt><dd>{{ $p.ReadingTime }} min</dd></div>
+    {{- with $p.Params.category }}
+      <div><dt>categoría</dt><dd><a href="{{ (urlize (printf "categories/%s/" .)) | relLangURL }}">{{ . }}</a></dd></div>
+    {{- end }}
+  </dl>
+</aside>
+{{- if $secciones }}
+<script>
+  /* Marca en el índice la sección que se está leyendo */
+  (function() {
+    const enlaces = Array.from(document.querySelectorAll(".ficha__indice a"));
+    if (!enlaces.length || !("IntersectionObserver" in window)) return;
+    const observador = new IntersectionObserver(function(entradas) {
+      entradas.forEach(function(entrada) {
+        if (!entrada.isIntersecting) return;
+        enlaces.forEach(function(a) {
+          a.toggleAttribute("aria-current", a.hash === "#" + entrada.target.id);
+        });
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    enlaces.forEach(function(a) {
+      const seccion = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (seccion) observador.observe(seccion);
+    });
+  })();
+</script>
+{{- end }}

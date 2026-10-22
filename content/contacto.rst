@@ -1,6 +1,8 @@
 ---
 title: "Contacto"
 description: "Ponte en contacto con la Fundación MxOS, A.C. (en formación) por Telegram, WhatsApp o correo electrónico."
+arte: mexico-puntos
+arte_pie: "+100 colaboradores en toda la República"
 ---
 
 ¡Somos más de 100 colaboradores de todos los rincones de México! Si quieres platicar con nosotros, resolver tus dudas o conocer

@@ -1,0 +1,18 @@
+{{- /* Terminal con el total de un CSV de cuentas (ruta relativa a assets/; la cantidad es la cuarta columna) */ -}}
+{{- with resources.Get . -}}
+  {{- $filas := after 1 (. | transform.Unmarshal) -}}
+  {{- $total := 0.0 -}}
+  {{- range $filas -}}
+    {{- $total = add $total (float (replace (index . 3) "," "")) -}}
+  {{- end -}}
+  <div class="terminal terminal--cuentas" role="group" aria-label="Resumen de cuentas">
+    <code class="terminal__comando">$ suma {{ path.Base .Name }}</code>
+    <samp class="terminal__total">${{ lang.FormatNumberCustom 2 $total "- . ," }}</samp>
+    <span class="terminal__pie">
+      <span>{{ len $filas }} movimientos · MXN</span>
+      {{- with last 1 $filas }}<span>último: {{ index (index . 0) 0 }}</span>{{ end -}}
+    </span>
+  </div>
+{{- else -}}
+  {{- errorf "No se encontró el archivo de cuentas %q" . -}}
+{{- end -}}

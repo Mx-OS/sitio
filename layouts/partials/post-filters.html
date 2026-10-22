@@ -7,8 +7,10 @@
   (dict "id" "noticia" "nombre" "Noticias" "url" "/categories/noticia/")
   (dict "id" "blog" "nombre" "Blog" "url" "/categories/blog/")
 -}}
+{{- $total := len (where site.RegularPages "Section" "posts") -}}
 <nav class="filtros" aria-label="Filtrar publicaciones">
   {{- range $filtros }}
     <a href="{{ .url | relLangURL }}"{{ if eq $active .id }} aria-current="page"{{ end }}>{{ .nombre }}</a>
   {{- end }}
+  <span class="filtros__total">{{ $total }} publicaciones ·{{ with site.Home.OutputFormats.Get "RSS" }} <a href="{{ .RelPermalink }}">RSS</a>{{ end }}</span>
 </nav>

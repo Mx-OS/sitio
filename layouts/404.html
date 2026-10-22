@@ -1,12 +1,24 @@
 {{ define "main" }}
-  <header class="cabecera-pagina cabecera-pagina--sola">
-    <img class="cabecera-pagina__plumas" src="{{ "images/marca/plumas-sombra.svg" | relURL }}" alt="" aria-hidden="true">
-    <div class="container">
-      <p class="chip">404</p>
-      <h1>{{ $.Site.Params.missingContentMessage | default "Página no encontrada..." }}</h1>
-      <div class="acciones">
-        <a href="{{ "/" | relLangURL }}" role="button" class="boton">{{ $.Site.Params.missingBackButtonLabel | default "Regresar al inicio" }} {{ partial "icono.html" "flecha" }}</a>
+  <section class="error-404" aria-labelledby="error-titulo">
+    <img class="error-404__plumas" src="{{ "images/marca/plumas-sombra.svg" | relURL }}" alt="" aria-hidden="true">
+    <div class="container error-404__rejilla">
+      <div class="error-404__texto">
+        <p class="chip">error 404</p>
+        <h1 id="error-titulo">{{ $.Site.Params.missingContentMessage | default "Página no encontrada" | strings.TrimRight "." }}</h1>
+        <div class="terminal">
+          <code class="terminal__comando">$ dnf install mx-os.mx/esta-pagina</code>
+          <samp class="terminal__error">Error: No se encontraron coincidencias para el argumento</samp>
+          <span class="terminal__nota">Este cuadro todavía no existe en el águila. Quizá se movió o el enlace está roto.</span>
+        </div>
+        <div class="acciones">
+          <a href="{{ "/" | relLangURL }}" role="button" class="boton">{{ $.Site.Params.missingBackButtonLabel | default "Regresar al inicio" }} {{ partial "icono.html" "flecha" }}</a>
+        </div>
+      </div>
+      <div class="error-404__aguila" aria-hidden="true">
+        <img src="{{ "images/marca/aguila-336.svg" | relURL }}" alt="" width="560" height="486">
+        <span class="error-404__hueco"></span>
+        <span class="error-404__etiqueta">← cuadro 404</span>
       </div>
     </div>
-  </header>
+  </section>
 {{ end }}

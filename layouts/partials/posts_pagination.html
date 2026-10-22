@@ -2,17 +2,27 @@
 <nav class="otras" aria-labelledby="otras-titulo">
   <p class="otras__titulo" id="otras-titulo">{{ $.Site.Params.ReadOtherPosts }}</p>
   <div class="otras__rejilla">
+    {{ with .PrevInSection }}
+      <a href="{{ .RelPermalink }}" class="otras__enlace">
+        <span>{{ $.Site.Params.olderPosts | default "Older posts" }} →</span>
+        <strong>{{ .Title }}</strong>
+      </a>
+    {{ else }}
+      <div class="otras__enlace otras__enlace--vacio">
+        <span>● la primera</span>
+        <strong>Estás leyendo la primera publicación.</strong>
+      </div>
+    {{ end }}
     {{ with .NextInSection }}
       <a href="{{ .RelPermalink }}" class="otras__enlace">
         <span>← {{ $.Site.Params.newerPosts | default "Newer posts" }}</span>
         <strong>{{ .Title }}</strong>
       </a>
-    {{ end }}
-    {{ with .PrevInSection }}
-      <a href="{{ .RelPermalink }}" class="otras__enlace otras__enlace--anterior">
-        <span>{{ $.Site.Params.olderPosts | default "Older posts" }} →</span>
-        <strong>{{ .Title }}</strong>
-      </a>
+    {{ else }}
+      <div class="otras__enlace otras__enlace--vacio">
+        <span>● lo más reciente</span>
+        <strong>Estás leyendo la publicación más nueva.</strong>
+      </div>
     {{ end }}
   </div>
 </nav>
