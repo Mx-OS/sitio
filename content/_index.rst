@@ -105,7 +105,7 @@ unete:
     etiqueta: "se busca hogar"
     titulo: "Dos servidores donados buscan centro de datos"
     texto: "¿Tienes espacio y conectividad? Escríbenos y súmate a la soberanía tecnológica."
-    imagen: "Servidores donados a la Fundación MxOS"
+    imagen: "Ilustración representativa de dos servidores de montaje en bastidor"
     url: /contacto
   cuadro: "← cuadro 337: tú"
 ---

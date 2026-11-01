@@ -4,7 +4,7 @@
   <div class="otras__rejilla">
     {{ with .PrevInSection }}
       <a href="{{ .RelPermalink }}" class="otras__enlace">
-        <span>{{ $.Site.Params.olderPosts | default "Older posts" }} →</span>
+        <span>← {{ $.Site.Params.olderPosts | default "Older posts" }}</span>
         <strong>{{ .Title }}</strong>
       </a>
     {{ else }}
@@ -14,13 +14,13 @@
       </div>
     {{ end }}
     {{ with .NextInSection }}
-      <a href="{{ .RelPermalink }}" class="otras__enlace">
-        <span>← {{ $.Site.Params.newerPosts | default "Newer posts" }}</span>
+      <a href="{{ .RelPermalink }}" class="otras__enlace otras__enlace--anterior">
+        <span>{{ $.Site.Params.newerPosts | default "Newer posts" }} →</span>
         <strong>{{ .Title }}</strong>
       </a>
     {{ else }}
-      <div class="otras__enlace otras__enlace--vacio">
-        <span>● lo más reciente</span>
+      <div class="otras__enlace otras__enlace--vacio otras__enlace--anterior">
+        <span>lo más reciente ●</span>
         <strong>Estás leyendo la publicación más nueva.</strong>
       </div>
     {{ end }}

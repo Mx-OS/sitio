@@ -34,3 +34,19 @@
     </div>
   </nav>
 </header>
+<script>
+  (function() {
+    var casilla = document.getElementById("menu-toggle");
+    var menu = document.getElementById("menu-principal");
+    if (!casilla || !menu) return;
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && casilla.checked) {
+        casilla.checked = false;
+        casilla.focus();
+      }
+    });
+    menu.addEventListener("click", function(e) {
+      if (e.target.closest("a")) casilla.checked = false;
+    });
+  })();
+</script>

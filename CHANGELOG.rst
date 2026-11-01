@@ -31,11 +31,18 @@ y este proyecto se adhiere a `Semantic Versioning <https://semver.org/spec/v2.0.
 
 - ``assets/css/mxos-theme.css`` reescrito con los tokens de Obsidiana sobre las variables de Pico (capa oscura con ``data-theme="dark"`` y hojas claras con ``data-theme="light"``).
 - Paleta de resaltado de sintaxis alineada con la marca y bloques de código siempre en obsidiana.
+- ``static/favicon.png``, ``static/images/logo.svg`` y ``static/og-image.png`` actualizados al isotipo y la paleta de Obsidiana.
+
+.. rubric:: Corregido
+
+- Contraste WCAG AA del tono terciario ``--hueso-3`` y comentarios de código ``--syn-comment`` ajustado a ``#848A85``.
+- Alineación vertical de las viñetas del índice lateral en publicaciones, dirección espacial de la paginación entre artículos, salto de línea del autor en cabeceras móviles, desplazamiento interno del menú móvil y cierre mediante la tecla ``Escape``.
 
 .. rubric:: Quitado
 
 - Selector de tema claro/oscuro: el diseño combina capas oscuras y hojas claras de forma fija.
 - Fuentes ``Inter`` y ``Outfit``.
+- Hoja de estilos estática ``static/syntax.css`` sustituida por ``assets/css/syntax.css`` en Hugo Pipes.
 
 [0.2.1] - 2026-10-22
 --------------------
