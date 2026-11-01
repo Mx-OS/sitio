@@ -3,6 +3,7 @@ title: "Cuentas"
 description: "Transparencia financiera de la Fundación MxOS, A.C. (en formación): reporte de donaciones, cuentas oficiales y agradecimiento a patrocinadores."
 aliases:
   - /gracias/
+cuentas_csv: cuentas.csv
 ---
 
 En apego a nuestro principio de transparencia radical, aquí publicamos el estado de las cuentas de la **Fundación MxOS, A.C. (en

@@ -44,6 +44,9 @@ params:
   autoCover: true
   showLastUpdated: false
   updatedDatePrefix: Actualizado
+  # Estado del proyecto que se muestra en la navegación y el pie
+  estado: "Gen 2 · en curso"
+  liberapay: https://liberapay.com/MxOS
 
 languages:
   es:
@@ -63,6 +66,7 @@ languages:
       olderPosts: Artículos viejos
       missingContentMessage: Página no encontrada...
       missingBackButtonLabel: Regresar al inicio
+      lema: "Soberanía tecnológica, construida a la vista de todos."
       minuteReadingTime: min de lectura
       words: palabras
       logo:
@@ -98,6 +102,52 @@ languages:
         - identifier: contacto
           name: Contacto
           url: /contacto
+
+      # Columnas del pie de página
+      fundacion:
+        - name: Acerca
+          url: /acerca
+          weight: 1
+        - name: Colabora
+          url: /colabora
+          weight: 2
+        - name: Blog
+          url: /posts
+          weight: 3
+        - name: Cuentas
+          url: /cuentas
+          weight: 4
+        - name: Contacto
+          url: /contacto
+          weight: 5
+
+      codigo:
+        - name: Documentación
+          url: https://docs.mx-os.mx/
+          weight: 1
+        - name: Forgejo
+          url: https://git.mx-os.mx/MxOS
+          weight: 2
+        - name: GitLab
+          url: https://gitlab.com/mxos
+          weight: 3
+        - name: GitHub
+          url: https://github.com/Mx-OS
+          weight: 4
+        - name: Espejos
+          url: https://mirrors.mx-os.mx/
+          weight: 5
+
+      comunidad:
+        - name: Telegram
+          url: https://t.me/mx_os_mx
+          weight: 1
+        - name: Liberapay
+          url: https://liberapay.com/MxOS
+          weight: 2
+        - name: contacto@mx-os.mx
+          url: mailto:contacto@mx-os.mx
+          weight: 3
 
 security:
   exec:

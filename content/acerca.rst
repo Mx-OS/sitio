@@ -125,12 +125,15 @@ Equipo Impulsor
 El núcleo inicial de coordinación técnica y organizativa está conformado por especialistas mexicanos con amplia trayectoria en
 software libre, infraestructura crítica y seguridad informática:
 
-* **René «Rénich» Bon Ćirić**, desde Ixtlahuacán de los Membrillos, Jalisco: Arquitecto de infraestructura, especialista en sistemas
-  GNU/Linux, automatización, empaquetamiento RPM y seguridad.
-* **Iván «imcsk8» Chavero**, desde Chihuahua, Chihuahua: Ingeniero de software, académico en la Universidad Autónoma de Chihuahua,
-  promotor del software libre desde 1997 y fundador de SotolitoLabs.
-* **Sandino Araico Sánchez**, desde Cuernavaca, Morelos: Arquitecto de sistemas, programador políglota y especialista en redes,
-  almacenamiento distribuido y seguridad informática.
+.. role:: lugar
+
+* **René «Rénich» Bon Ćirić** :lugar:`Ixtlahuacán de los Membrillos, Jalisco`
+  Arquitecto de infraestructura, especialista en sistemas GNU/Linux, automatización, empaquetamiento RPM y seguridad.
+* **Iván «imcsk8» Chavero** :lugar:`Chihuahua, Chihuahua`
+  Ingeniero de software, académico en la Universidad Autónoma de Chihuahua, promotor del software libre desde 1997 y fundador
+  de SotolitoLabs.
+* **Sandino Araico Sánchez** :lugar:`Cuernavaca, Morelos`
+  Arquitecto de sistemas, programador políglota y especialista en redes, almacenamiento distribuido y seguridad informática.
 
 Junto a ellos participa una comunidad abierta de más de 100 colaboradores en toda la República Mexicana que aprende, construye y
 documenta de forma colectiva. Si tienes experiencia o ganas de aprender, sin importar tu edad, revisa la sección

@@ -1,0 +1,39 @@
+{{- /*
+  Hoja con la rejilla de publicaciones paginada.
+  Parámetros: pagina y destacar (true para mostrar la primera publicación de la primera página en grande).
+*/ -}}
+{{- $paginador := .pagina.Paginator -}}
+{{- $publicaciones := $paginador.Pages -}}
+{{- $destacada := false -}}
+{{- if and .destacar (eq $paginador.PageNumber 1) $publicaciones -}}
+  {{- $destacada = index $publicaciones 0 -}}
+  {{- $publicaciones = after 1 $publicaciones -}}
+{{- end -}}
+<div class="hoja hoja--listado" data-theme="light">
+  <div class="container">
+    {{ with $destacada }}
+      <article class="destacada-lista" data-theme="dark">
+        {{- with .Params.cover }}{{ with $destacada.Resources.GetMatch . }}
+          {{ partial "imagen.html" (dict "recurso" . "alt" "" "class" "destacada-lista__cubierta" "sizes" "(max-width: 860px) 100vw, 700px" "prioridad" true) }}
+        {{ end }}{{ end }}
+        <div class="destacada-lista__texto">
+          <div class="destacada-lista__meta">
+            {{ partial "meta-publicacion.html" . }}
+            <span class="destacada-lista__nueva">● lo más reciente</span>
+          </div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ partial "resumen.html" . }}</p>
+          <span class="leer-mas" aria-hidden="true">{{ site.Params.ReadMore | default "Leer más" }} {{ partial "icono.html" "flecha" }}</span>
+        </div>
+      </article>
+    {{ end }}
+
+    <div class="rejilla-tarjetas{{ if .destacar }} rejilla-tarjetas--dos{{ end }}">
+      {{ range $publicaciones }}
+        {{ partial "tarjeta.html" (dict "pagina" . "cubierta" true) }}
+      {{ end }}
+    </div>
+
+    {{ partial "pagination.html" .pagina }}
+  </div>
+</div>

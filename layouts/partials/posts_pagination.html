@@ -1,23 +1,29 @@
 {{ if or .NextInSection .PrevInSection }}
-<div class="pagination">
-  <div class="pagination__title">
-    <span class="pagination__title-h">{{ $.Site.Params.ReadOtherPosts }}</span>
-    <hr />
-  </div>
-  <div class="pagination__buttons">
-    {{ if .NextInSection }}
-      <a href="{{ .NextInSection.Permalink }}" class="button inline prev">
-        &lt; [<span class="button__text">{{ .NextInSection.Title }}</span>]
+<nav class="otras" aria-labelledby="otras-titulo">
+  <p class="otras__titulo" id="otras-titulo">{{ $.Site.Params.ReadOtherPosts }}</p>
+  <div class="otras__rejilla">
+    {{ with .PrevInSection }}
+      <a href="{{ .RelPermalink }}" class="otras__enlace">
+        <span>← {{ $.Site.Params.olderPosts | default "Older posts" }}</span>
+        <strong>{{ .Title }}</strong>
       </a>
+    {{ else }}
+      <div class="otras__enlace otras__enlace--vacio">
+        <span>● la primera</span>
+        <strong>Estás leyendo la primera publicación.</strong>
+      </div>
     {{ end }}
-    {{ if and .NextInSection .PrevInSection }}
-      •
-    {{ end }}
-    {{ if .PrevInSection }}
-      <a href="{{ .PrevInSection.Permalink }}" class="button inline next">
-         [<span class="button__text">{{ .PrevInSection.Title }}</span>] &gt;
+    {{ with .NextInSection }}
+      <a href="{{ .RelPermalink }}" class="otras__enlace otras__enlace--anterior">
+        <span>{{ $.Site.Params.newerPosts | default "Newer posts" }} →</span>
+        <strong>{{ .Title }}</strong>
       </a>
+    {{ else }}
+      <div class="otras__enlace otras__enlace--vacio otras__enlace--anterior">
+        <span>lo más reciente ●</span>
+        <strong>Estás leyendo la publicación más nueva.</strong>
+      </div>
     {{ end }}
   </div>
-</div>
+</nav>
 {{ end }}

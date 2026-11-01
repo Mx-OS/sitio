@@ -1,0 +1,5 @@
+{{- with .Description -}}
+  {{- . | plainify -}}
+{{- else -}}
+  {{- .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+{{- end -}}

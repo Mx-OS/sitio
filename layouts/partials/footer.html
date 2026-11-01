@@ -1,10 +1,47 @@
-<footer class="footer-mxos">
-  <div class="container">
-    {{ if $.Site.Copyright }}
-      <span>{{ $.Site.Copyright | safeHTML }}</span>
-    {{ else }}
-      <span>© {{ now.Year }} Fundación MxOS, A.C. (en formación)</span>
-    {{ end }}
-    <span> | <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> | <a href="https://picocss.com" target="_blank" rel="noopener">Pico CSS</a></span>
+{{- $columnas := slice
+  (dict "menu" "fundacion" "titulo" "fundación")
+  (dict "menu" "codigo" "titulo" "código")
+  (dict "menu" "comunidad" "titulo" "comunidad")
+-}}
+<footer class="pie">
+  <div class="pie__hoja">
+    <img class="pie__aguila" src="{{ "images/marca/aguila-tono-obsidiana.svg" | relURL }}" alt="" loading="lazy">
+
+    <div class="container">
+      <div class="pie__cabecera">
+        <div class="pie__marca">
+          <img src="{{ "images/marca/isotipo-hueso.svg" | relURL }}" alt="" width="96" height="86" loading="lazy">
+          {{ with $.Site.Params.lema }}<p class="pie__lema">{{ . }}</p>{{ end }}
+          {{ with $.Site.Params.estado }}
+            <p class="pie__estado">
+              <span class="mini-linea" aria-hidden="true"><i></i><b></b><i></i><b></b><i class="actual"></i><b class="pendiente"></b><i class="pendiente"></i></span>
+              {{ . }}
+            </p>
+          {{ end }}
+        </div>
+
+        <nav class="pie__columnas" aria-label="Pie de página">
+          {{ range $col := $columnas }}
+            {{ with index $.Site.Menus $col.menu }}
+              <div>
+                <p class="pie__titulo">{{ $col.titulo }}</p>
+                <ul>
+                  {{ range . }}
+                    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+                  {{ end }}
+                </ul>
+              </div>
+            {{ end }}
+          {{ end }}
+        </nav>
+      </div>
+
+      <p class="pie__gigante" aria-hidden="true">MxOS</p>
+
+      <div class="pie__base">
+        <span>{{ with $.Site.Copyright }}{{ replace . " | " " · " }}{{ else }}© {{ now.Year }} Fundación MxOS, A.C. (en formación){{ end }}</span>
+        <span>hecho en méxico · <a href="https://mirrors.mx-os.mx/">mirrors.mx-os.mx</a></span>
+      </div>
+    </div>
   </div>
 </footer>

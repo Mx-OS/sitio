@@ -9,6 +9,41 @@ y este proyecto se adhiere a `Semantic Versioning <https://semver.org/spec/v2.0.
 [Unreleased]
 ============
 
+.. rubric:: Añadido
+
+- Rediseño **A2 · Obsidiana** (diseño en Paper) sobre Pico CSS v2: vidrio volcánico, jade y señalética, con el águila como sistema gráfico.
+- Portada con plantilla propia (``layouts/_default/index.html``): águila de 336 cuadros (uno por paquete de ``mxos0``), terminal con ``koji list-tagged``, **Línea MxOS** animada, seis principios en estratos, red de espejos sobre IPFS con mapa de México en puntos, ¿Para quién?, últimas publicaciones y bloque «Únete» con el campo de cuadros.
+- Textos de la portada como campos estructurados en el encabezado de ``content/_index.rst``.
+- Navegación flotante con estado del proyecto y botón de Liberapay; menú desplegable sin JavaScript en pantallas angostas.
+- Pie de página con columnas definidas como menús (``fundacion``, ``codigo`` y ``comunidad``) en ``hugo.yaml``.
+- Cabecera y «hoja» clara compartidas por las páginas interiores, tarjetas de publicación (``layouts/partials/tarjeta.html``) e imágenes responsivas en WebP (``layouts/partials/imagen.html``).
+- Recursos gráficos de la marca en ``static/images/marca/`` y fotografías en ``assets/images/``.
+- Fuentes variables locales ``Archivo`` (peso y anchura) y ``JetBrains Mono`` en WOFF2.
+- Diseño de páginas interiores (página «A2 · Páginas interiores» en Paper): el primer párrafo de cada página sube a la cabecera
+  como entrada; Acerca con misión y visión, principios con íconos de cuadros, la cadena de construcción como línea, estratos de
+  gobernanza, soporte escalonado y equipo impulsor; Colabora con áreas numeradas y pasos; Contacto con mapa de colaboradores y
+  canales; Cuentas con el total calculado desde ``assets/cuentas.csv`` y patrocinadores como cuadros.
+- Blog con publicación destacada y artículos con ficha lateral (índice de secciones, fecha, tiempo de lectura y categoría).
+- Página 404 con terminal y el águila a la que le falta un cuadro.
+- Rol ``:lugar:`` en ``content/acerca.rst`` para la ubicación de cada integrante del equipo impulsor.
+
+.. rubric:: Cambiado
+
+- ``assets/css/mxos-theme.css`` reescrito con los tokens de Obsidiana sobre las variables de Pico (capa oscura con ``data-theme="dark"`` y hojas claras con ``data-theme="light"``).
+- Paleta de resaltado de sintaxis alineada con la marca y bloques de código siempre en obsidiana.
+- ``static/favicon.png``, ``static/images/logo.svg`` y ``static/og-image.png`` actualizados al isotipo y la paleta de Obsidiana.
+
+.. rubric:: Corregido
+
+- Contraste WCAG AA del tono terciario ``--hueso-3`` y comentarios de código ``--syn-comment`` ajustado a ``#848A85``.
+- Alineación vertical de las viñetas del índice lateral en publicaciones, dirección espacial de la paginación entre artículos, salto de línea del autor en cabeceras móviles, desplazamiento interno del menú móvil y cierre mediante la tecla ``Escape``.
+
+.. rubric:: Quitado
+
+- Selector de tema claro/oscuro: el diseño combina capas oscuras y hojas claras de forma fija.
+- Fuentes ``Inter`` y ``Outfit``.
+- Hoja de estilos estática ``static/syntax.css`` sustituida por ``assets/css/syntax.css`` en Hugo Pipes.
+
 [0.2.1] - 2026-10-22
 --------------------
 

@@ -1,37 +1,21 @@
 /* Syntax Highlighting for Fundación MxOS (Pico CSS + Docutils/Pygments + Chroma) */
 
 :root {
-  --syn-bg: #0d131f;
-  --syn-fg: #e2e8f0;
-  --syn-border: #1e293b;
-  --syn-keyword: #38bdf8;       /* cian o celeste */
-  --syn-builtin: #34d399;       /* emerald green */
-  --syn-function: #67e8f9;      /* light cyan */
-  --syn-attribute: #facc15;     /* warm gold */
-  --syn-string: #86efac;        /* mint green */
-  --syn-number: #f472b6;        /* vibrant pink */
-  --syn-operator: #fb923c;      /* orange */
-  --syn-variable: #c084fc;      /* purple */
-  --syn-constant: #f97316;      /* deep orange */
-  --syn-comment: #94a3b8;       /* slate gray */
-  --syn-prompt: #10b981;        /* emerald */
-}
-
-[data-theme="light"] {
-  --syn-bg: #f8fafc;
-  --syn-fg: #0f172a;
-  --syn-border: #e2e8f0;
-  --syn-keyword: #0284c7;       /* deep sky-blue */
-  --syn-builtin: #059669;       /* deep emerald */
-  --syn-function: #0891b2;      /* deep cyan */
-  --syn-attribute: #b45309;     /* amber */
-  --syn-string: #15803d;        /* forest green */
-  --syn-number: #db2777;        /* magenta */
-  --syn-operator: #ea580c;      /* dark orange */
-  --syn-variable: #7c3aed;      /* violet */
-  --syn-constant: #c2410c;      /* rust orange */
-  --syn-comment: #64748b;       /* slate gray */
-  --syn-prompt: #047857;        /* dark emerald */
+  /* Bloques de código siempre en obsidiana, también dentro de las hojas claras */
+  --syn-bg: #0B0D0C;
+  --syn-fg: #ECE9E2;
+  --syn-border: #2A302E;
+  --syn-keyword: #19B57F;       /* jade */
+  --syn-builtin: #5FD3A6;       /* jade claro */
+  --syn-function: #A6E3CB;      /* jade pálido */
+  --syn-attribute: #F2B33D;     /* ámbar */
+  --syn-string: #C9E7D8;        /* hueso verdoso */
+  --syn-number: #F28A5B;        /* naranja */
+  --syn-operator: #A9ADA8;      /* hueso 2 */
+  --syn-variable: #F2C96B;      /* ámbar claro */
+  --syn-constant: #F28A5B;      /* naranja */
+  --syn-comment: #848A85;       /* hueso 3 */
+  --syn-prompt: #19B57F;        /* jade */
 }
 
 /* Base Pre/Code Blocks (Docutils & Chroma) */
@@ -42,12 +26,13 @@ pre.code,
   background-color: var(--syn-bg) !important;
   color: var(--syn-fg) !important;
   border: 1px solid var(--syn-border) !important;
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
   overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.925rem;
-  line-height: 1.6;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
 /* Keywords, Sections, Declarations */

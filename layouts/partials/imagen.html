@@ -1,0 +1,31 @@
+{{- /*
+  Imagen responsiva en WebP a partir de un archivo en assets/ o de un recurso de página.
+  Parámetros: src (ruta en assets/) o recurso, alt, class, sizes y prioridad (true para la imagen principal).
+*/ -}}
+{{- $img := .recurso | default (resources.Get .src) -}}
+{{- with $img -}}
+  {{- $srcset := slice -}}
+  {{- $fallback := . -}}
+  {{- range $ancho := slice 640 1024 1600 2560 -}}
+    {{- if le $ancho $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx webp q78" $ancho) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $ancho) -}}
+      {{- if le $ancho 1600 }}{{ $fallback = $r }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if eq (len $srcset) 0 -}}
+    {{- $fallback = $img.Resize (printf "%dx webp q78" $img.Width) -}}
+  {{- end -}}
+  <img
+    src="{{ $fallback.RelPermalink }}"
+    {{- with $srcset }} srcset="{{ delimit . ", " }}"{{ end }}
+    sizes="{{ $.sizes | default "100vw" }}"
+    width="{{ $fallback.Width }}"
+    height="{{ $fallback.Height }}"
+    alt="{{ $.alt }}"
+    {{- with $.class }} class="{{ . }}"{{ end }}
+    {{- if $.prioridad }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}
+    decoding="async">
+{{- else -}}
+  {{- errorf "No se encontró la imagen %q" .src -}}
+{{- end -}}

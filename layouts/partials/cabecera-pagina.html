@@ -1,0 +1,46 @@
+{{- /*
+  Cabecera de páginas interiores sobre obsidiana.
+  Parámetros: pagina, titulo (opcional), entrada (HTML del primer párrafo, opcional),
+  texto (opcional) y filtros (true para mostrar los filtros del blog).
+  Del encabezado de la página toma «arte» y «arte_pie» (ilustración a la derecha)
+  y «cuentas_csv» (resumen de cuentas a la derecha).
+*/ -}}
+{{- $p := .pagina -}}
+{{- $esPublicacion := and $p.IsPage (eq $p.Type site.Params.contentTypeName) -}}
+{{- $lateral := or $p.Params.arte $p.Params.cuentas_csv -}}
+<header class="cabecera-pagina{{ if $esPublicacion }} cabecera-pagina--publicacion{{ end }}{{ if $lateral }} cabecera-pagina--lateral{{ end }}">
+  <img class="cabecera-pagina__plumas" src="{{ "images/marca/plumas-sombra.svg" | relURL }}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="cabecera-pagina__texto">
+      {{ if $esPublicacion }}
+        <div class="cabecera-pagina__meta">
+          {{ partial "meta-publicacion.html" $p }}
+          {{ with $p.Params.Author }}<span class="autor">{{ . }}</span>{{ end }}
+        </div>
+      {{ else }}
+        <p class="chip">mx-os.mx{{ strings.TrimSuffix "/" $p.RelPermalink }}</p>
+      {{ end }}
+
+      <h1>{{ .titulo | default $p.Title }}</h1>
+
+      {{ with .entrada }}
+        <p class="cabecera-pagina__entrada">{{ . | safeHTML }}</p>
+      {{ else }}
+        {{ with .texto | default $p.Description }}
+          <p class="cabecera-pagina__entrada">{{ . | plainify }}</p>
+        {{ end }}
+      {{ end }}
+
+      {{ if .filtros }}{{ partial "post-filters.html" $p }}{{ end }}
+    </div>
+
+    {{ with $p.Params.arte }}
+      <figure class="cabecera-pagina__arte">
+        <img src="{{ printf "images/marca/%s.svg" . | relURL }}" alt="" width="600" height="381">
+        {{ with $p.Params.arte_pie }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+    {{ end }}
+
+    {{ with $p.Params.cuentas_csv }}{{ partial "resumen-cuentas.html" . }}{{ end }}
+  </div>
+</header>
