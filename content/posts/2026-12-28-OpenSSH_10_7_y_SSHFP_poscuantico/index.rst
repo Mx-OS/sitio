@@ -77,14 +77,14 @@ adopte llaves poscuánticas convivirá durante un buen tiempo con llaves clásic
 Cambios operativos con impacto inmediato
 ========================================
 
-Aunque sus servidores no tengan OpenSSH 10.7, sus estaciones de trabajo con Fedora o compilaciones propias pronto lo tendrán. Estos
+Aunque tus servidores no tengan OpenSSH 10.7, tus estaciones de trabajo con Fedora o compilaciones propias pronto lo tendrán. Estos
 son los puntos que más pueden sorprender:
 
 * **Scripts que invocan** ``ssh-keygen`` **sin** ``-t``: si un script de aprovisionamiento asume que obtendrá Ed25519, ahora
-  obtendrá ECDSA P-384. Indiquen siempre el tipo de llave de forma explícita.
+  obtendrá ECDSA P-384. Indica siempre el tipo de llave de forma explícita.
 * **Rutas** ``ControlPath`` **con** ``%C`` **o** ``%j``: estos especificadores se calculan de otra forma en 10.7, así que los
-  sockets de multiplexación existentes dejan de coincidir después de actualizar. Esperen reconexiones y revisen configuraciones que
-  dependan de esas rutas.
+  sockets de multiplexación existentes dejan de coincidir después de actualizar. Espera reconexiones y revisa las configuraciones
+  que dependan de esas rutas.
 * **Validación más estricta en la línea de comandos**: los nombres de equipo y usuario pasados por línea de comandos ya no pueden
   llevar comodines como ``*``, ``?``, ``[`` o ``]``, y las especificaciones de ``ProxyJump`` con varios saltos ya no pueden llevar
   metacaracteres de shell. Los archivos de configuración siguen permitiendo patrones comodín.
@@ -92,8 +92,8 @@ son los puntos que más pueden sorprender:
   ML-DSA-87 es aún mayor. Durante el intercambio de llaves, un servidor que ofrece su llave poscuántica envía cerca de 5 KB con
   ML-DSA-44 y más de 8 KB con ML-DSA-87. En túneles WireGuard, enlaces PPPoE o redes IPv6 con PMTUD roto, eso se traduce en
   conexiones que se quedan colgadas durante el saludo inicial.
-* **Llaves clásicas de respaldo**: durante la transición, conserven llaves Ed25519 o P-384 y sus registros SSHFP junto a las
-  nuevas. Muchos clientes y servicios todavía no entienden ML-DSA.
+* **Llaves clásicas de respaldo**: durante la transición, conserva llaves Ed25519 o P-384 y sus registros SSHFP junto a las nuevas.
+  Muchos clientes y servicios todavía no entienden ML-DSA.
 * **Compilaciones de OpenSSH Portable con DNSSEC**: ``--with-ldns`` ya no activa el soporte DNSSEC de LDNS; ahora se requiere
   ``--with-experimental-ldns``.
 * **Fallos en** ``KnownHostsCommand``: si un ``KnownHostsCommand`` configurado devuelve error al analizarse o ejecutarse, ahora es
@@ -108,26 +108,26 @@ Lista de preparación para 2027
 
 Nada de esto exige cambios de emergencia, pero sí trabajo ordenado:
 
-#. **Inventaríen su flota**: registren qué versión de OpenSSH corre en cada servidor y estación con ``ssh -V``, qué tipos de llave
-   admite con ``ssh -Q key``, qué algoritmos ofrece realmente cada daemon con ``sshd -T`` y aprovechen la nueva salida
+#. **Haz inventario de tu flota**: registra qué versión de OpenSSH corre en cada servidor y estación con ``ssh -V``, qué tipos de
+   llave admite con ``ssh -Q key``, qué algoritmos ofrece realmente cada daemon con ``sshd -T`` y aprovecha la nueva salida
    ``ssh-keyscan -O json`` de 10.7 para alimentar inventarios criptográficos.
-#. **Revisen scripts y automatización**: busquen llamadas a ``ssh-keygen`` sin ``-t``, rutas ``ControlPath`` con ``%C`` o ``%j`` y
+#. **Revisa scripts y automatización**: busca llamadas a ``ssh-keygen`` sin ``-t``, rutas ``ControlPath`` con ``%C`` o ``%j`` y
    saltos ``ProxyJump`` armados con variables.
-#. **Midan la red**: prueben conexiones SSH a través de sus túneles WireGuard y enlaces IPv6 con paquetes grandes antes de ofrecer
+#. **Mide la red**: prueba conexiones SSH a través de tus túneles WireGuard y enlaces IPv6 con paquetes grandes antes de ofrecer
    llaves poscuánticas en producción.
-#. **Prueben primero en laboratorio**: generen y prueben llaves con ``ssh-keygen -t mldsa44-ed25519`` en máquinas virtuales con
+#. **Prueba primero en laboratorio**: genera y prueba llaves con ``ssh-keygen -t mldsa44-ed25519`` en máquinas virtuales con
    OpenSSH 10.6 o superior, sin tocar los paquetes de producción de CentOS Stream o RHEL.
-#. **Revisen** ``crypto-policies`` **y SELinux**: confirmen si su versión de ``crypto-policies`` permite el algoritmo y que la
-   nueva llave de servidor quede con el contexto ``sshd_key_t``.
-#. **Planeen SSHFP con fecha de caducidad**: si publican registros con los códigos 7 u 8, recuerden que son temporales hasta el 23
-   de diciembre de 2027 y mantengan siempre los registros clásicos.
-#. **Den seguimiento a las distribuciones base**: vigilen los registros de cambios de ``openssh`` y ``crypto-policies`` en CentOS
+#. **Revisa** ``crypto-policies`` **y SELinux**: confirma si tu versión de ``crypto-policies`` permite el algoritmo y que la nueva
+   llave de servidor quede con el contexto ``sshd_key_t``.
+#. **Planea SSHFP con fecha de caducidad**: si publicas registros con los códigos 7 u 8, recuerda que son temporales hasta el 23 de
+   diciembre de 2027 y mantén siempre los registros clásicos.
+#. **Da seguimiento a las distribuciones base**: vigila los registros de cambios de ``openssh`` y ``crypto-policies`` en CentOS
    Stream 9 y 10, Fedora y los avisos de Red Hat; la actualización de rama base a OpenSSH 10.x en Enterprise Linux será el momento
    de actuar en producción.
 
 Cierre
 ======
 
-Desde la Fundación MxOS seguiremos documentando estos cambios mientras construimos nuestra propia distribución. Si administran
-infraestructura en México o Latinoamérica y quieren compartir lo que encuentren en sus pruebas, escríbannos por nuestro canal de
+Desde la Fundación MxOS seguiremos documentando estos cambios mientras construimos nuestra propia distribución. Si administras
+infraestructura en México o Latinoamérica y quieres compartir lo que encuentres en tus pruebas, escríbenos por nuestro canal de
 `Telegram <https://t.me/mx_os_mx>`__ o por cualquiera de nuestros `canales de contacto </contacto>`__.
